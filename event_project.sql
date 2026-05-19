@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: May 13, 2026 at 08:37 AM
+-- Generation Time: May 19, 2026 at 07:12 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -108,11 +108,11 @@ CREATE TABLE `contacts` (
 --
 
 INSERT INTO `contacts` (`contact_id`, `user_id`, `platform_name`, `icon_image`, `link_url`, `status`, `created_at`, `updated_at`) VALUES
-(1, 4, 'WhatsApp', 'icon_6a04145ef37f3.webp', '01137721966', 'active', '2026-05-13 06:04:14', '2026-05-13 06:04:14'),
-(2, 4, 'Google Maps', 'icon_6a04149ce4640.png', '<iframe src=\"https://www.google.com/maps/embed?pb=!4v1778653056987!6m8!1m7!1sgvOqRBfRYlITP_xSZS-2Yw!2m2!1d1.501366997238781!2d103.7782113973869!3f262.5046785989293!4f5.7481782444720295!5f0.7820865974627469\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>', 'active', '2026-05-13 06:05:16', '2026-05-13 06:18:09'),
-(3, 4, 'WhatsApp', 'icon_6a0414b117bbd.webp', '01193931743', 'disabled', '2026-05-13 06:05:37', '2026-05-13 06:05:46'),
+(1, 4, 'WhatsApp', 'icon_6a04145ef37f3.webp', '0146114319', 'active', '2026-05-13 06:04:14', '2026-05-16 14:46:41'),
+(2, 4, 'Google Maps', 'icon_6a04149ce4640.png', '<iframe src=\"https://www.google.com/maps/embed?pb=!4v1779208772894!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJQ2M2NnZBaFFF!2m2!1d1.550560031619483!2d103.7852935730678!3f6.278136208188446!4f-9.722002894737543!5f0.7820865974627469\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>', 'active', '2026-05-13 06:05:16', '2026-05-19 16:39:45'),
+(3, 4, 'WhatsApp', 'icon_6a0414b117bbd.webp', '014-325 6882', 'active', '2026-05-13 06:05:37', '2026-05-19 16:39:05'),
 (4, 4, 'Instagram', 'icon_6a041541357e6.png', 'https://www.instagram.com/?utm_source=pwa_homescreen&__pwa=1', 'active', '2026-05-13 06:08:01', '2026-05-13 06:08:03'),
-(5, 4, 'Facebook', 'icon_6a04159c504d5.png', 'https://www.facebook.com/zhang.li.hong.72943', 'active', '2026-05-13 06:09:32', '2026-05-13 06:09:32');
+(5, 4, 'Facebook', 'icon_6a04159c504d5.png', 'https://www.facebook.com/sweetieentertainmentmy/', 'active', '2026-05-13 06:09:32', '2026-05-16 14:48:11');
 
 -- --------------------------------------------------------
 
@@ -170,7 +170,7 @@ CREATE TABLE `events` (
 INSERT INTO `events` (`event_id`, `category_id`, `title`, `slug`, `short_description`, `full_description`, `location`, `price`, `cover_image`, `whatsapp_number`, `status`, `featured`, `created_at`, `updated_at`) VALUES
 (1, 3, 'ONE OK ROCK - DETOX Asia Tour', 'one-ok-rock---detox-asia-tour', 'ONE OK ROCK will return to Malaysia in 2026 with their signature high-energy rock performance and hit songs.', 'From their beginnings in Tokyo’s indie scene to headlining global stadiums, ONE OK ROCK has become a defining name in Japan’s modern rock. Known for electrifying performances and hits like Kanzen Kankaku Dreamer and Heartache, the band combines English and Japanese lyrics with heartfelt storytelling, promising Malaysian fans another high-octane show in 2026.', 'Kuala Lumpur show held at Axiata Arena (renamed Unifi Arena)', 'RM398 to RM798', 'event_6a0171a9cbb02.webp', '01137721966', 'active', 'no', '2026-05-11 06:05:29', '2026-05-11 06:05:42'),
 (2, 3, 'Rain Rave Water Music Festival 2026', 'rain-rave-water-music-festival-2026', 'Where rain becomes rhythm.', 'A vibrant three-day urban festival held on the Labour Day long weekend, blending high-energy music with immersive water-themed experiences to transform the city into a dynamic open-air party in celebration of Visit Malaysia 2026.\r\n\r\nFeaturing a mix of international and local DJs, live performances, and multi-sensory ‘rain-inspired’ zones, the festival offers a unique fusion of entertainment, culture, and lifestyle. Visitors can also explore curated food markets, arts and cultural showcases, and interactive experiences that highlight Malaysia’s creative identity.\r\n\r\nPositioned as a major tourism highlight, the event aims to attract both domestic and international visitors while energising Kuala Lumpur’s retail, hospitality, and cultural scene.', 'Kuala Lumpur show held at Axiata Arena (renamed Unifi Arena)', 'FREE', 'event_6a0171e238612.webp', '01137721966', 'active', 'no', '2026-05-11 06:06:26', '2026-05-11 06:06:26'),
-(3, 3, 'Star Wars: A New Hope In Concert', 'star-wars-a-new-hope-in-concert', 'Luke Skywalker begins his journey as a hero when he joins allies to rescue Princess Leia and battle the Galactic Empire’s Death Star.', 'Set decades after earlier events in the saga, Star Wars: A New Hope returns to Tatooine, where young Luke Skywalker begins to uncover his destiny after being rescued by the reclusive Jedi Obi-Wan Kenobi while searching for a missing droid. As a galactic civil war intensifies, Luke teams up with Obi-Wan, daring pilot Han Solo, and the droids R2-D2 and C-3PO to save Princess Leia and deliver stolen plans that could defeat the Galactic Empire. Their journey leads to a decisive assault on the Death Star, culminating in a dramatic showdown with the feared Darth Vader.', 'Bukit Bintang, Kuala Lumpur', 'FREE', 'event_6a0172142938b.webp', '01137721966', 'inactive', 'no', '2026-05-11 06:07:16', '2026-05-11 06:07:16');
+(3, 3, 'Star Wars: A New Hope In Concert', 'star-wars-a-new-hope-in-concert', 'Luke Skywalker begins his journey as a hero when he joins allies to rescue Princess Leia and battle the Galactic Empire’s Death Star.', 'Set decades after earlier events in the saga, Star Wars: A New Hope returns to Tatooine, where young Luke Skywalker begins to uncover his destiny after being rescued by the reclusive Jedi Obi-Wan Kenobi while searching for a missing droid. As a galactic civil war intensifies, Luke teams up with Obi-Wan, daring pilot Han Solo, and the droids R2-D2 and C-3PO to save Princess Leia and deliver stolen plans that could defeat the Galactic Empire. Their journey leads to a decisive assault on the Death Star, culminating in a dramatic showdown with the feared Darth Vader.', 'Bukit Bintang, Kuala Lumpur', 'FREE', 'event_6a0172142938b.webp', '01137721966', 'active', 'no', '2026-05-11 06:07:16', '2026-05-19 15:18:30');
 
 -- --------------------------------------------------------
 
