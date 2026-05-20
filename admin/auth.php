@@ -10,11 +10,12 @@ function requireLogin($allowedRoles = []) {
     }
 
     if (!empty($allowedRoles) && !in_array($_SESSION['role'], $allowedRoles, true)) {
-        die("Access Denied!");
+        die("Access Denied! You do not have permission to view this page.");
     }
 }
 
+// 统一跳转到 dashboard.php
 function dashboardLink() {
-    return ($_SESSION['role'] ?? '') === 'boss' ? 'boss/dashboard.php' : 'dashboard.php';
+    return 'dashboard.php'; 
 }
 ?>

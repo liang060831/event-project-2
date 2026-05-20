@@ -1,13 +1,24 @@
 <?php
 require 'auth.php';
 requireLogin(['admin', 'boss']);
+require '../db.php'; // 引入数据库连接以获取统计数据
 require 'header.php';
 
-// Prepare user data for cleaner HTML
+// 准备用户数据
 $role = $_SESSION['role'];
 $email = htmlspecialchars($_SESSION['gmail']);
 $isBoss = ($role === 'boss');
 $dashboardTitle = $isBoss ? 'Boss Dashboard' : 'Admin Dashboard';
+
+// 如果是 Boss，抓取统计信息
+if ($isBoss) {
+    $totalAdmins = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'admin'")->fetchColumn();
+    // 假设你有 status 字段，如果没有可以删掉 active 的统计
+    $activeAdmins = $pdo->query("SELECT COUNT(*) FROM users WHERE role = 'admin' AND status = 'active'")->fetchColumn() ?? 0;
+    $totalCategories = $pdo->query("SELECT COUNT(*) FROM categories")->fetchColumn();
+    $totalEvents = $pdo->query("SELECT COUNT(*) FROM events")->fetchColumn();
+    $activeEvents = $pdo->query("SELECT COUNT(*) FROM events WHERE status = 'active'")->fetchColumn() ?? 0;
+}
 ?>
 
 <!-- FontAwesome CDN for Professional Icons -->
@@ -31,7 +42,7 @@ $dashboardTitle = $isBoss ? 'Boss Dashboard' : 'Admin Dashboard';
         padding: 1.5rem 2rem;
         border-radius: 12px;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        margin-bottom: 2.5rem;
+        margin-bottom: 2rem;
     }
 
     .dashboard-header h1 {
@@ -63,8 +74,38 @@ $dashboardTitle = $isBoss ? 'Boss Dashboard' : 'Admin Dashboard';
         letter-spacing: 0.5px;
     }
 
-    .role-badge.boss-badge {
-        background: #e74c3c;
+    .role-badge.boss-badge { background: #e74c3c; }
+
+    /* Boss Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        border-left: 4px solid #3498db;
+    }
+
+    .stat-card.boss-stat { border-left-color: #e74c3c; }
+
+    .stat-card h4 {
+        margin: 0 0 0.5rem 0;
+        color: #7f8c8d;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+    }
+
+    .stat-card .stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
     }
 
     /* Grid Layout for Cards */
@@ -105,26 +146,16 @@ $dashboardTitle = $isBoss ? 'Boss Dashboard' : 'Admin Dashboard';
         transition: color 0.3s ease;
     }
 
-    .dashboard-card:hover .card-icon {
-        color: #3498db;
-    }
+    .dashboard-card:hover .card-icon { color: #3498db; }
 
-    .dashboard-card h3 {
-        margin: 0;
-        font-size: 1.1rem;
-        font-weight: 600;
-    }
+    .dashboard-card h3 { margin: 0; font-size: 1.1rem; font-weight: 600; }
 
     /* Special Boss Card */
     .boss-card {
         background: #fffafa;
         border: 2px dashed #ffbaba;
     }
-
-    .boss-card .card-icon {
-        color: #e74c3c;
-    }
-
+    .boss-card .card-icon { color: #e74c3c; }
     .boss-card:hover {
         border-color: #e74c3c;
         color: #e74c3c;
@@ -137,7 +168,7 @@ $dashboardTitle = $isBoss ? 'Boss Dashboard' : 'Admin Dashboard';
     <!-- Welcome Header Section -->
     <div class="dashboard-header">
         <div>
-            <h1><i class="fa-solid fa-chart-pie" style="color: #3498db;"></i> <?php echo $dashboardTitle; ?></h1>
+            <h1><i class="fa-solid fa-chart-pie" style="color: <?php echo $isBoss ? '#e74c3c' : '#3498db'; ?>;"></i> <?php echo $dashboardTitle; ?></h1>
         </div>
         <div class="user-profile">
             <span class="role-badge <?php echo $isBoss ? 'boss-badge' : ''; ?>">
@@ -150,7 +181,31 @@ $dashboardTitle = $isBoss ? 'Boss Dashboard' : 'Admin Dashboard';
         </div>
     </div>
 
+    <!-- Boss Quick Statistics (Only visible to Boss) -->
+    <?php if ($isBoss): ?>
+        <h3 style="color: #2c3e50; margin-bottom: 1rem;"><i class="fa-solid fa-bolt" style="color:#e74c3c;"></i> System Overview</h3>
+        <div class="stats-grid">
+            <div class="stat-card boss-stat">
+                <h4>Total Admins</h4>
+                <p class="stat-value"><?php echo $totalAdmins; ?></p>
+            </div>
+            <div class="stat-card">
+                <h4>Total Categories</h4>
+                <p class="stat-value"><?php echo $totalCategories; ?></p>
+            </div>
+            <div class="stat-card">
+                <h4>Total Events</h4>
+                <p class="stat-value"><?php echo $totalEvents; ?></p>
+            </div>
+            <div class="stat-card">
+                <h4>Active Events</h4>
+                <p class="stat-value"><?php echo $activeEvents; ?></p>
+            </div>
+        </div>
+    <?php endif; ?>
+
     <!-- Quick Access Modules Grid -->
+    <h3 style="color: #2c3e50; margin-bottom: 1rem;"><i class="fa-solid fa-grip" style="color:#3498db;"></i> Quick Actions</h3>
     <div class="dashboard-grid">
         
         <a href="CategoriesIndex.php" class="dashboard-card">
