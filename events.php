@@ -171,17 +171,7 @@ function eventWhatsappLink($event) {
                             </a>
                         </h2>
 
-                        <?php if (!empty($event['short_description'])): ?>
-                            <p><?php echo htmlspecialchars($event['short_description']); ?></p>
-                        <?php endif; ?>
-
                         <dl class="event-facts">
-                            <?php if (!empty($event['location'])): ?>
-                                <div>
-                                    <dt>Location</dt>
-                                    <dd><?php echo htmlspecialchars($event['location']); ?></dd>
-                                </div>
-                            <?php endif; ?>
 
                             <?php if (!empty($event['price'])): ?>
                                 <div>
