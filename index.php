@@ -59,35 +59,39 @@ function assetPath($imagePath, $folder = '') {
 
 <?php include 'header.php'; ?>
 
-<!-- 引入高级字体与 Icon -->
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
 <style>
     /* ==============================================================
-       全局与基础 UI 设定
+       全局与基础 UI 设定 (红 + 暖金 + 奶油白)
        ============================================================== */
-    body { font-family: 'Poppins', sans-serif; background-color: #fcfcfc; overflow-x: hidden; margin: 0; }
+    body { font-family: 'Poppins', sans-serif; background-color: #F8F5F0; overflow-x: hidden; margin: 0; color: #2C2424; }
     
     .section-header { text-align: center; margin-bottom: 50px; margin-top: 80px; }
     .section-header .eyebrow { 
-        font-size: 0.9rem; font-weight: 600; color: #3b82f6; 
+        font-size: 0.95rem; font-weight: 600; color: #D32126; /* Sweetie Red */
         text-transform: uppercase; letter-spacing: 3px; margin-bottom: 12px; display: block; 
     }
     .section-header h2 { 
-        font-family: 'Playfair Display', serif; font-size: 3rem; color: #1e293b; font-weight: 700; 
+        font-family: 'Playfair Display', serif; font-size: 3rem; color: #2C2424; font-weight: 700; 
     }
 
     /* ==============================================================
-       丝滑滚动轨道 (Infinite Marquee)
+       丝滑滚动轨道 (Infinite Marquee) - 适配奶油白背景
        ============================================================== */
     .slider-container { width: 100%; overflow: hidden; position: relative; padding: 20px 0; }
     
     .slider-container::before, .slider-container::after {
         content: ''; position: absolute; top: 0; width: 150px; height: 100%; z-index: 2; pointer-events: none;
     }
-    .slider-container::before { left: 0; background: linear-gradient(to right, #fcfcfc 0%, transparent 100%); }
-    .slider-container::after { right: 0; background: linear-gradient(to left, #fcfcfc 0%, transparent 100%); }
+    /* 默认奶油白背景的遮罩 */
+    .slider-container::before { left: 0; background: linear-gradient(to right, #F8F5F0 0%, transparent 100%); }
+    .slider-container::after { right: 0; background: linear-gradient(to left, #F8F5F0 0%, transparent 100%); }
+
+    /* 纯白背景区段的遮罩适配 */
+    .bg-white-section .slider-container::before { background: linear-gradient(to right, #FFFFFF 0%, transparent 100%); }
+    .bg-white-section .slider-container::after { background: linear-gradient(to left, #FFFFFF 0%, transparent 100%); }
 
     .slider-track { display: flex; gap: 30px; width: max-content; }
     .slider-track:hover { animation-play-state: paused !important; }
@@ -109,11 +113,11 @@ function assetPath($imagePath, $folder = '') {
        ============================================================== */
     .wow-card {
         width: 340px; background: #fff; border-radius: 16px; overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: all 0.4s ease;
-        border: 1px solid rgba(0,0,0,0.02); cursor: pointer; text-decoration: none !important;
+        box-shadow: 0 10px 30px rgba(44,36,36,0.04); transition: all 0.4s ease;
+        border: 1px solid rgba(211,33,38,0.05); cursor: pointer; text-decoration: none !important;
         display: block; color: inherit;
     }
-    .wow-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+    .wow-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(44,36,36,0.08); border-color: rgba(245,166,35,0.4); }
 
     .wow-card-img-wrap { width: 100%; height: 220px; overflow: hidden; position: relative; }
     .wow-card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
@@ -121,22 +125,24 @@ function assetPath($imagePath, $folder = '') {
 
     .wow-card-badge {
         position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.95); backdrop-filter: blur(5px);
-        padding: 6px 14px; border-radius: 30px; font-size: 0.75rem; font-weight: 600; color: #1e293b; letter-spacing: 1px;
+        padding: 6px 14px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; color: #D32126; letter-spacing: 1px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
     .wow-card-body { padding: 25px; }
-    .wow-card-body h3 { font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-bottom: 10px; line-height: 1.4; }
-    .wow-card-body p { font-size: 0.9rem; color: #64748b; margin-bottom: 0; line-height: 1.6; }
+    .wow-card-body h3 { font-size: 1.25rem; font-weight: 700; color: #2C2424; margin-bottom: 10px; line-height: 1.4; transition: color 0.3s; }
+    .wow-card:hover .wow-card-body h3 { color: #D32126; }
+    .wow-card-body p { font-size: 0.9rem; color: #7A7272; margin-bottom: 0; line-height: 1.6; }
 
-    /* Client 专属卡片 (去掉星星) */
+    /* Client 专属卡片 */
     .client-card {
         width: 260px; padding: 40px 20px; text-align: center; border-radius: 16px; background: #fff;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.02); border: 1px solid #f1f5f9; transition: all 0.4s ease;
+        box-shadow: 0 10px 20px rgba(44,36,36,0.03); border: 1px solid rgba(245,166,35,0.1); transition: all 0.4s ease;
     }
-    .client-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.06); }
-    .client-logo { width: 110px; height: 110px; object-fit: contain; filter: grayscale(100%) opacity(80%); transition: 0.4s; margin-bottom: 20px; }
+    .client-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.4); }
+    .client-logo { width: 110px; height: 110px; object-fit: contain; filter: grayscale(100%) opacity(70%); transition: 0.4s; margin-bottom: 20px; }
     .client-card:hover .client-logo { filter: grayscale(0%) opacity(100%); transform: scale(1.1); }
-    .client-name { font-size: 1.05rem; font-weight: 600; color: #334155; letter-spacing: 1px; }
+    .client-name { font-size: 1.05rem; font-weight: 600; color: #2C2424; letter-spacing: 1px; }
 
     /* ==============================================================
        高级 Hero Section (漂浮照片墙 Masonry Effect)
@@ -145,25 +151,23 @@ function assetPath($imagePath, $folder = '') {
         position: relative;
         width: 100%;
         min-height: 90vh;
-        background-color: #f8fafc;
+        background-color: #F8F5F0;
         display: flex;
         align-items: center;
         overflow: hidden;
     }
 
-    /* 动态照片墙背景层 */
     .hero-gallery-bg {
         position: absolute;
         top: -10%; left: 0;
         width: 100%; height: 120%;
         display: flex;
         gap: 20px;
-        opacity: 0.15; /* 透明度降低，当成背景，不会抢字体的风头 */
-        transform: rotate(-10deg) scale(1.2); /* 倾斜一点，更有动态感 */
+        opacity: 0.2; 
+        transform: rotate(-10deg) scale(1.2); 
         pointer-events: none;
     }
 
-    /* 单独的照片列，制造上下交错移动的效果 */
     .gallery-column {
         display: flex;
         flex-direction: column;
@@ -186,7 +190,6 @@ function assetPath($imagePath, $folder = '') {
         100% { transform: translateY(-50%); }
     }
 
-    /* 前面的文字层 */
     .hero-creative-content {
         position: relative;
         z-index: 10;
@@ -200,19 +203,19 @@ function assetPath($imagePath, $folder = '') {
         font-family: 'Playfair Display', serif;
         font-size: 4.5rem;
         font-weight: 700;
-        color: #0f172a;
+        color: #2C2424;
         line-height: 1.1;
         margin-bottom: 25px;
     }
 
     .hero-creative-content h1 span {
-        color: #3b82f6; /* 主题蓝 */
+        color: #D32126; /* 重点字用 Sweetie 红 */
         font-style: italic;
     }
 
     .hero-creative-content p {
         font-size: 1.25rem;
-        color: #475569;
+        color: #7A7272;
         margin-bottom: 40px;
     }
 
@@ -226,33 +229,93 @@ function assetPath($imagePath, $folder = '') {
 
     .hero-tags span {
         background: #fff;
-        color: #3b82f6;
+        color: #D32126;
         padding: 8px 20px;
         border-radius: 30px;
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         font-weight: 600;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        border: 1px solid rgba(245,166,35,0.3); /* 暖金边框 */
+        transition: 0.3s ease;
     }
+    
+    .hero-tags span:hover {
+        background: #D32126;
+        color: #fff;
+        border-color: #D32126;
+    }
+    
+    .hero-tags span i { color: #F5A623; margin-right: 5px; transition: 0.3s; }
+    .hero-tags span:hover i { color: #fff; }
 
+    /* Sweetie 定制主按钮 */
+    .btn-sweetie {
+        background: #D32126;
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+    .btn-sweetie:hover {
+        background: #A6171B;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(211,33,38,0.3);
+    }
+    .hero-line-btn{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #2C2424;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding-bottom: 8px;
+    transition: 0.35s ease;
+}
+
+.hero-line-btn span{
+    width: 80px;
+    height: 1.5px;
+    background: #D32126;
+    position: relative;
+    transition: 0.35s ease;
+}
+
+.hero-line-btn span::after{
+    content:'';
+    position:absolute;
+    right:0;
+    top:50%;
+    width:8px;
+    height:8px;
+    border-top:1.5px solid #D32126;
+    border-right:1.5px solid #D32126;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.hero-line-btn:hover{
+    color:#D32126;
+    letter-spacing:2px;
+}
+
+.hero-line-btn:hover span{
+    width:110px;
+}
 </style>
 
 <main>
-    <!-- ================= HERO SECTION (动态事件照片墙) ================= -->
     <section class="hero-creative">
         
-        <!-- 背景：动态浮动的 Event 照片列 -->
         <div class="hero-gallery-bg">
-            <!-- Column 1 (向上滚) -->
             <div class="gallery-column">
                 <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600" alt="Wedding">
                 <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600" alt="Conference">
                 <img src="https://images.unsplash.com/photo-1519671482749-fd098f3f2a56?w=600" alt="Exhibition">
-                <!-- 复制一遍实现无缝 -->
                 <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600" alt="Wedding">
                 <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600" alt="Conference">
             </div>
-            <!-- Column 2 (向下滚 reverse) -->
             <div class="gallery-column reverse">
                 <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600" alt="Party">
                 <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600" alt="Team Building">
@@ -260,7 +323,6 @@ function assetPath($imagePath, $folder = '') {
                 <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600" alt="Party">
                 <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600" alt="Team Building">
             </div>
-            <!-- Column 3 (向上滚) -->
             <div class="gallery-column">
                 <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=600" alt="Crowd">
                 <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600" alt="Stage">
@@ -268,7 +330,6 @@ function assetPath($imagePath, $folder = '') {
                 <img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?w=600" alt="Crowd">
                 <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600" alt="Stage">
             </div>
-            <!-- Column 4 (向下滚 reverse) -->
             <div class="gallery-column reverse">
                 <img src="https://images.unsplash.com/photo-1542382156909-9ae37b3f56fd?w=600" alt="Corporate">
                 <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600" alt="Workshop">
@@ -276,7 +337,6 @@ function assetPath($imagePath, $folder = '') {
                 <img src="https://images.unsplash.com/photo-1542382156909-9ae37b3f56fd?w=600" alt="Corporate">
                 <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600" alt="Workshop">
             </div>
-            <!-- Column 5 (向上滚) -->
             <div class="gallery-column">
                 <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600" alt="Wedding Outdoor">
                 <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=600" alt="Festival">
@@ -287,11 +347,10 @@ function assetPath($imagePath, $folder = '') {
         </div>
 
         <div class="hero-creative-content">
-            <span class="eyebrow" style="color:#3b82f6; font-weight:600; letter-spacing:2px; display:block; margin-bottom:15px;">Vigaran Event & Production</span>
+            <span class="eyebrow" style="color:#D32126; font-weight:700; letter-spacing:2px; display:block; margin-bottom:15px;">Sweetie Event Solutions</span>
             <h1>Crafting Unforgettable <span>Experiences</span></h1>
             <p>From breathtaking weddings to dynamic corporate events, explore the magic we bring to life.</p>
             
-            <!-- 加入 Event 元素的 Tags -->
             <div class="hero-tags">
                 <span><i class="bi bi-balloon-heart"></i> Weddings</span>
                 <span><i class="bi bi-buildings"></i> Ground Breaking</span>
@@ -300,13 +359,13 @@ function assetPath($imagePath, $folder = '') {
                 <span><i class="bi bi-mic"></i> Conferences</span>
             </div>
 
-            <a class="btn btn-dark btn-lg px-5 py-3 rounded-pill fw-bold shadow" href="events.php" style="background:#3b82f6;">
+            <a class="hero-line-btn" href="events.php">
                 Explore Our Events
+                <span></span>
             </a>
         </div>
     </section>
 
-    <!-- ================= 1. SERVICES (向左滚动) ================= -->
     <?php if (count($services) > 0): ?>
     <section class="page-wrap">
         <div class="section-header">
@@ -339,10 +398,9 @@ function assetPath($imagePath, $folder = '') {
     </section>
     <?php endif; ?>
 
-    <!-- ================= 2. EVENTS (向右滚动 - 交错美感) ================= -->
     <?php if (count($events) > 0): ?>
-    <section class="page-wrap" style="background-color: #ffffff; padding: 40px 0;">
-        <div class="section-header">
+    <section class="page-wrap bg-white-section" style="background-color: #FFFFFF; padding: 60px 0;">
+        <div class="section-header" style="margin-top: 0;">
             <span class="eyebrow">Our Portfolio</span>
             <h2>Latest & Featured Events</h2>
         </div>
@@ -360,14 +418,14 @@ function assetPath($imagePath, $folder = '') {
                                 <?php endif; ?>
                                 
                                 <?php if ($event['featured'] === 'yes'): ?>
-                                    <div class="wow-card-badge" style="background:#ef4444; color:#fff;">Featured</div>
+                                    <div class="wow-card-badge" style="background:#D32126; color:#fff;">Featured</div>
                                 <?php else: ?>
                                     <div class="wow-card-badge"><?php echo htmlspecialchars($event['category_name'] ?? 'Event'); ?></div>
                                 <?php endif; ?>
                             </div>
                             <div class="wow-card-body">
                                 <h3><?php echo htmlspecialchars($event['title']); ?></h3>
-                                <p class="mb-2" style="color:#3b82f6; font-size:0.85rem;"><i class="bi bi-geo-alt"></i> <?php echo htmlspecialchars($event['location'] ?? 'Various'); ?></p>
+                                <p class="mb-2" style="color:#F5A623; font-size:0.85rem; font-weight: 500;"><i class="bi bi-geo-alt-fill"></i> <?php echo htmlspecialchars($event['location'] ?? 'Various'); ?></p>
                                 <p><?php echo htmlspecialchars(mb_strimwidth($event['short_description'], 0, 80, '...')); ?></p>
                             </div>
                         </a>
@@ -378,10 +436,9 @@ function assetPath($imagePath, $folder = '') {
     </section>
     <?php endif; ?>
 
-    <!-- ================= 3. CLIENTS (向左滚动 - 无星星版) ================= -->
     <?php if (count($clients) > 0): ?>
-    <section class="page-wrap" style="padding-bottom: 80px;">
-        <div class="section-header">
+    <section class="page-wrap" style="padding-top: 60px; padding-bottom: 80px;">
+        <div class="section-header" style="margin-top: 0;">
             <span class="eyebrow">Trusted By</span>
             <h2>Our Honored Clients</h2>
         </div>
@@ -394,12 +451,11 @@ function assetPath($imagePath, $folder = '') {
                             <?php if(!empty($client['client_logo'])): ?>
                                 <img src="<?php echo htmlspecialchars(assetPath($client['client_logo'], 'Client_Logo')); ?>" class="client-logo" alt="Client Logo">
                             <?php else: ?>
-                                <div style="width:110px; height:110px; border-radius:50%; background:#f8fafc; border:1px solid #e2e8f0; display:flex; align-items:center; justify-content:center; margin: 0 auto 20px auto; font-family:'Playfair Display'; font-size:2.5rem; color:#94a3b8;">
+                                <div style="width:110px; height:110px; border-radius:50%; background:#fff; border:2px solid #F8F5F0; display:flex; align-items:center; justify-content:center; margin: 0 auto 20px auto; font-family:'Playfair Display'; font-size:2.5rem; color:#F5A623;">
                                     <?= strtoupper(substr($client['client_name'], 0, 1)) ?>
                                 </div>
                             <?php endif; ?>
                             
-                            <!-- 仅显示名字，去掉星星 -->
                             <div class="client-name">
                                 <?= htmlspecialchars($client['client_name']) ?>
                             </div>

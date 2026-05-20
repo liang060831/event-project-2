@@ -4,9 +4,17 @@ if (session_status() == PHP_SESSION_NONE) {
 }
 
 $isLoggedIn = isset($_SESSION['user_id']);
-$isBoss = ($_SESSION['role'] ?? '') === 'boss';
-$dashboardUrl = $isBoss ? 'boss/dashboard.php' : 'dashboard.php';
-$logoutUrl = 'boss/logout.php';
+$role = $_SESSION['role'] ?? '';
+$isBoss = ($role === 'boss');
+
+// 【关键修复】动态计算路径
+// 判断当前运行的脚本是否在 'boss' 文件夹内。如果是，则将相对路径退回上一层('../')
+$currentDir = basename(dirname($_SERVER['SCRIPT_NAME']));
+$basePath = ($currentDir === 'boss') ? '../' : '';
+
+// 统一 Dashboard 和 Logout 路径
+$dashboardUrl = $basePath . 'dashboard.php';
+$logoutUrl = $basePath . 'boss/logout.php';
 ?>
 
 <!DOCTYPE html>
@@ -14,36 +22,119 @@ $logoutUrl = 'boss/logout.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - Event Project</title>
+    <title>Admin Portal - Event Project</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 0; color: #222; }
-        .navbar { background: #111; color: #fff; padding: 15px 24px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
-        .navbar h2 { margin:0; font-size:22px; }
-        .navbar a { color:#ffdf5d; text-decoration:none; margin-left:14px; font-weight:bold; }
-        .navbar a:hover { opacity:.8; }
-        .container { max-width: <?php echo $isLoggedIn ? '1100px' : '400px'; ?>; margin: <?php echo $isLoggedIn ? '30px auto' : '80px auto'; ?>; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h3 { text-align: center; margin-bottom: 20px; color: #333; }
-        input[type="email"], input[type="password"], input[type="text"], textarea, select { width: 100%; padding: 12px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-        .container form > button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
-        .container form > button:hover { background: #218838; }
-        .error-msg { color: #9f1239; text-align: center; margin-bottom: 15px; font-size: 14px; background: #ffe4e6; padding: 10px; border-radius: 6px;} .login-help { margin: -10px 0 22px; color: #667085; text-align: center; font-size: 14px; } .login-card { border-top: 4px solid #28a745; }
-        table { width:100%; }
+        /* 全局基础样式 */
+        body { 
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f4f7f6; 
+            margin: 0; 
+            padding: 0; 
+            color: #2c3e50; 
+        }
+        
+        /* 现代化顶部导航栏 */
+        .navbar { 
+            background: #ffffff; 
+            padding: 0 2rem; 
+            height: 70px;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-brand { 
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.25rem; 
+            font-weight: 700;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .navbar-brand i { color: #3498db; font-size: 1.5rem; }
+        
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar-menu a { 
+            color: #576574; 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 0.95rem;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-menu a:hover { 
+            background: #f1f2f6; 
+            color: #3498db; 
+        }
+
+        /* 给 Boss 专属菜单加点特殊颜色 */
+        .navbar-menu a.boss-menu-item {
+            color: #d35400;
+        }
+        .navbar-menu a.boss-menu-item:hover {
+            background: #fdf2e9;
+            color: #e67e22;
+        }
+
+        /* 退出按钮样式 */
+        .navbar-menu a.logout-btn {
+            color: #e74c3c;
+            margin-left: 10px;
+            border: 1px solid #ffcccc;
+        }
+
+        .navbar-menu a.logout-btn:hover {
+            background: #e74c3c;
+            color: #ffffff;
+            border-color: #e74c3c;
+        }
+
+        /* 手机端响应式 */
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem; flex-direction: column; height: auto; gap: 15px; }
+            .navbar-menu { flex-wrap: wrap; justify-content: center; }
+        }
     </style>
 </head>
 <body>
 
 <div class="navbar">
-    <h2>Event Project - Admin Portal</h2>
+    <a href="<?php echo $isLoggedIn ? $dashboardUrl : '#'; ?>" class="navbar-brand">
+        <i class="fa-solid fa-cube"></i> 
+        Event Project Portal
+    </a>
+    
     <?php if ($isLoggedIn): ?>
-        <div>
-            <a href="<?php echo $dashboardUrl; ?>">Dashboard</a>
-            <a href="CategoriesIndex.php">Categories</a>
-            <a href="Event_Index.php">Events</a>
+        <div class="navbar-menu">
+            <a href="<?php echo $dashboardUrl; ?>"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+            <a href="<?php echo $basePath; ?>CategoriesIndex.php"><i class="fa-solid fa-layer-group"></i> Categories</a>
+            <a href="<?php echo $basePath; ?>Event_Index.php"><i class="fa-regular fa-calendar-check"></i> Events</a>
+            
             <?php if ($isBoss): ?>
-                <a href="boss/UsersIndex.php">Manage Admins</a>
+                <a href="<?php echo $basePath; ?>boss/UsersIndex.php" class="boss-menu-item">
+                    <i class="fa-solid fa-user-shield"></i> Manage Admins
+                </a>
             <?php endif; ?>
-            <a href="<?php echo $logoutUrl; ?>" style="color:#ff7777;">Logout</a>
+            
+            <a href="<?php echo $logoutUrl; ?>" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
         </div>
     <?php endif; ?>
 </div>
-

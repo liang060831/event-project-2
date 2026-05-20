@@ -50,22 +50,28 @@ foreach ($contacts as $c) {
         $href = $url;
         $display_text = "Visit " . htmlspecialchars($c['platform_name']);
         
-        // 智能处理 WhatsApp 号码变 Link
+        // 智能处理 WhatsApp 号码变 Link，并加入自动预设信息！
         if (strpos($platform, 'whatsapp') !== false) {
             $phone = preg_replace('/[^0-9]/', '', $url);
-            // 如果是 0 开头，换成马来西亚 60 (假设你的客户群体在马)
+            // 如果是 0 开头，换成马来西亚 60
             if (substr($phone, 0, 1) === '0') {
                 $phone = '6' . $phone;
             }
-            $href = "https://wa.me/" . $phone;
+            
+            // 🔥 这里是你要求的专业预设信息 (可自行修改)
+            $wa_message = "Hello Sweetie Entertainment! 👋 I am interested in your services and would like to learn more details. / 您好，我对你们的服务很感兴趣，希望能了解更多详情。";
+            
+            // 使用 urlencode 把文字转换成安全的 URL 格式
+            $href = "https://wa.me/" . $phone . "?text=" . urlencode($wa_message);
             $display_text = htmlspecialchars($url); // 显示原本的号码
+            
         } else if (filter_var($url, FILTER_VALIDATE_URL)) {
-            // 如果是完整的网址，把 http 去掉当作显示文字，比较好看
+            // 如果是完整的网址，把 http 去掉当作显示文字
             $display_text = preg_replace('#^https?://#', '', $url);
             $display_text = rtrim($display_text, '/');
             if(strlen($display_text) > 35) $display_text = substr($display_text, 0, 35) . '...';
         } else {
-            // 普通文字 (例如单纯写地址)
+            // 普通文字
             $display_text = htmlspecialchars($url);
             $href = "#"; 
         }
@@ -82,9 +88,7 @@ foreach ($contacts as $c) {
 include 'header.php';
 ?>
 
-<!-- 引入 Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-<!-- 引入 Bootstrap 5 (如果 header 没加的话) -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
@@ -96,7 +100,7 @@ include 'header.php';
     /* ========== 1. 顶部地图全宽拉满 ========== */
     .hero-map-wrapper {
         width: 100%;
-        height: 50vh; /* 占据半个屏幕高度 */
+        height: 50vh;
         min-height: 400px;
         background: #e9ecef;
         position: relative;
@@ -106,19 +110,17 @@ include 'header.php';
         width: 100% !important;
         height: 100% !important;
         border: none !important;
-        /* 加入一个微弱的蒙版，让网页看起来更和谐，不那么刺眼 */
         filter: contrast(1.1) saturate(1.2) hue-rotate(-5deg);
     }
 
     /* ========== 2. 联络与表单区域 ========== */
     .contact-section {
         padding: 80px 0;
-        margin-top: -60px; /* 往上叠一点在地图上，制造层次感 */
+        margin-top: -60px;
         position: relative;
         z-index: 10;
     }
 
-    /* 高级卡片阴影与质感 */
     .premium-card {
         background: #ffffff;
         border-radius: 20px;
@@ -146,7 +148,7 @@ include 'header.php';
         border-radius: 2px;
     }
 
-    /* ========== 3. 左侧 Contact List (取代旧的排版) ========== */
+    /* ========== 3. 左侧 Contact List ========== */
     .contact-item {
         display: flex;
         align-items: center;
@@ -199,7 +201,7 @@ include 'header.php';
         word-break: break-word;
     }
 
-    /* ========== 4. 右侧 Form UI (Floating Labels) ========== */
+    /* ========== 4. 右侧 Form UI ========== */
     .form-floating > .form-control {
         border-radius: 12px;
         border: 1px solid #dee2e6;
@@ -228,16 +230,13 @@ include 'header.php';
     }
 </style>
 
-<!-- 如果资料库里有 <iframe，全宽显示在这里 -->
 <?php if(!empty($map_iframe)): ?>
     <div class="hero-map-wrapper">
-        <!-- 直接输出用户的 iframe code -->
         <?= $map_iframe ?>
     </div>
 <?php endif; ?>
 
 <div class="container contact-section" id="enquiry-section">
-    <!-- 提示信息 -->
     <?php if(isset($_SESSION['msg'])): ?>
         <div class="alert alert-<?= $_SESSION['msg_type'] ?> alert-dismissible fade show shadow-sm rounded-3 mb-5" role="alert">
             <?= $_SESSION['msg']; ?>
@@ -247,7 +246,6 @@ include 'header.php';
     <?php endif; ?>
 
     <div class="row g-5">
-        <!-- 左侧：Contact Info (排版升级) -->
         <div class="col-lg-5">
             <div class="premium-card">
                 <h2 class="section-title">Get In Touch</h2>
@@ -258,13 +256,11 @@ include 'header.php';
                         <p class="text-muted">Contact information is currently being updated.</p>
                     <?php else: ?>
                         <?php foreach($contact_list as $item): ?>
-                            <!-- 判断如果 href 是 #，就不使用 target="_blank" -->
                             <a href="<?= $item['href'] ?>" class="contact-item" <?= $item['href'] !== '#' ? 'target="_blank"' : '' ?>>
                                 <div class="contact-icon-box">
                                     <?php if($item['icon']): ?>
                                         <img src="Uploads/Contact_Icon/<?= htmlspecialchars($item['icon']) ?>" alt="Icon">
                                     <?php else: ?>
-                                        <!-- 如果没有 Icon，显示首字母 -->
                                         <span class="fw-bold fs-5"><?= strtoupper(substr($item['platform'], 0, 1)) ?></span>
                                     <?php endif; ?>
                                 </div>
@@ -279,7 +275,6 @@ include 'header.php';
             </div>
         </div>
 
-        <!-- 右侧：Enquiries Form (原本可怜的 Enquiry 升级成了主角) -->
         <div class="col-lg-7">
             <div class="premium-card">
                 <h2 class="section-title">Send an Enquiry</h2>
